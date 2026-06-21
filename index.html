@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TODO: подставить реальные данные перед деплоем -->
+  <title>Наконец-то мы женимся — 12.09.2026</title>
+  <meta name="description" content="Свадебное приглашение. Сохраните дату и подтвердите присутствие.">
+  <meta name="theme-color" content="#5e1726">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Наконец-то мы женимся">
+  <meta property="og:description" content="Сохраните дату — 12.09.2026. Подтвердите присутствие.">
+  <!-- <meta property="og:image" content="img/og-cover.jpg"> -->
+  <!-- <meta property="og:url" content="https://example.com/"> -->
+
+  <!-- Шрифты (self-hosted) — ДО основных стилей -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <link rel="icon" href="img/pixel-heart.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/pixel-heart.png">
+</head>
+<body>
+  <!-- ====================================================================
+       КАРКАС: 10 секций. Содержимое пустое — наполняем при верстке.
+       Порядок зафиксирован в плане. Mobile-first, узкая колонка.
+  ===================================================================== -->
+
+  <main class="page">
+
+    <!-- ===== ЭКРАН 1: знакомство ===== -->
+    <div class="screen screen--1">
+
+    <!-- 1. HERO: нить-линия с ❤ + «наконец-то / МЫ ЖЕНИМСЯ» -->
+    <section class="hero section" id="top" aria-label="Заголовок">
+      <svg class="hero__thread" viewBox="0 0 320 95" role="presentation" aria-hidden="true">
+        <!-- драпированная нить, провисает к центру -->
+        <path class="thread-line" pathLength="1"
+              d="M6 28 C 70 4 110 70 160 70 C 210 70 250 4 314 28" />
+        <!-- сердечко-подвеска по центру (сидит на нити, без transform-атрибута) -->
+        <path class="heart"
+              d="M160 79 C160 79 150 72 150 65.5 A4.5 4.5 0 0 1 160 63 A4.5 4.5 0 0 1 170 65.5 C170 72 160 79 160 79 Z" />
+      </svg>
+
+      <p class="hero__pre" data-animate>Наконец-то</p>
+      <h1 class="hero__title" data-animate>Мы женимся</h1>
+    </section>
+
+    <!-- 2. ФОТО ПАРЫ: 2 детских фото + реплики-выноски -->
+    <section class="couple section" aria-label="Мы в детстве">
+      <div class="couple__bubbles">
+        <p class="bubble bubble--left" data-animate>— Интересно, кто будет моим мужем, когда я вырасту?</p>
+        <p class="bubble bubble--right" data-animate>— Им буду я!</p>
+      </div>
+      <figure class="couple__photo" data-animate>
+        <!-- TODO: положить вырезку (прозрачный PNG) в img/couple.png -->
+        <img class="couple__img" src="img/couple.png" alt="Мы в детстве" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 3. БЕГУЩАЯ СТРОКА «вы приглашены» -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <!-- две одинаковые группы для бесшовной прокрутки -->
+        <span>вы приглашены</span><span class="marquee__dot">&#9829;</span>
+        <span>вы приглашены</span><span class="marquee__dot">&#9829;</span>
+        <span>вы приглашены</span><span class="marquee__dot">&#9829;</span>
+        <span>вы приглашены</span><span class="marquee__dot">&#9829;</span>
+        <span>вы приглашены</span><span class="marquee__dot">&#9829;</span>
+        <span>вы приглашены</span><span class="marquee__dot">&#9829;</span>
+      </div>
+    </section>
+
+    </div><!-- /экран 1 -->
+
+    <!-- ===== ЭКРАН 2: когда ===== -->
+    <div class="screen screen--2">
+
+    <!-- 4. ПРИГЛАШЕНИЕ + ДАТА + ТАЙМЕР -->
+    <section class="invite section" aria-labelledby="invite-title">
+      <h2 id="invite-title" class="visually-hidden">Приглашение</h2>
+      <p class="invite__text" data-animate>
+        Дорогие близкие, мы приглашаем вас разделить
+        с нами наше свадебное торжество, которое состоится
+      </p>
+      <p class="invite__date" data-animate>12.09.2026</p>
+      <!-- таймер обратного отсчёта (рендерится в #countdown) -->
+      <div class="countdown" id="countdown" aria-live="off" data-animate></div>
+    </section>
+
+    <!-- подсказка: записаться внизу (выезжает слева при прокрутке) -->
+    <p class="scroll-hint" data-animate>
+      <span class="scroll-hint__text">Не забудьте записаться в&nbsp;конце страницы</span>
+      <span class="scroll-hint__arrow" aria-hidden="true">↓</span>
+    </p>
+
+    <!-- 5. КАЛЕНДАРЬ: сентябрь, день 12 обведён, «сохраните дату» -->
+    <section class="calendar section" aria-label="Календарь">
+      <div class="calendar__card" data-animate>
+        <span class="calendar__tape" aria-hidden="true"></span>
+        <h3 class="calendar__title" id="cal-title">сентябрь</h3>
+        <div class="calendar__grid" id="calendar"><!-- рендерится в JS --></div>
+        <p class="calendar__note">сохраните дату</p>
+      </div>
+    </section>
+
+    </div><!-- /экран 2 -->
+
+    <!-- ===== ЭКРАН 3: как пройдёт ===== -->
+    <div class="screen screen--3">
+
+    <!-- 6. ПЛАН ДНЯ: нить с ❤, 15:00 церемония → 16:00 банкет -->
+    <section class="timeline section" aria-label="План дня">
+      <h2 class="section-title" data-animate>План нашего дня</h2>
+      <div class="timeline__item" data-animate>
+        <span class="timeline__time">15:00</span>
+        <span class="timeline__label">церемония</span>
+      </div>
+      <svg class="timeline__thread" viewBox="0 0 64 92" role="presentation" aria-hidden="true">
+        <!-- нить с петлёй-узелком -->
+        <path class="thread-line"
+              d="M32 4 C 14 14 14 40 32 40 C 50 40 50 16 30 24 C 30 40 32 52 32 62" />
+        <path class="heart"
+              d="M32 82 C32 82 24 76 24 70.5 A3.5 3.5 0 0 1 32 68.5 A3.5 3.5 0 0 1 40 70.5 C40 76 32 82 32 82 Z" />
+      </svg>
+      <div class="timeline__item" data-animate>
+        <span class="timeline__time">16:00</span>
+        <span class="timeline__label">банкет</span>
+      </div>
+    </section>
+
+    <!-- 7. ПОЖЕЛАНИЯ: «вместо цветов — бутылка вина» -->
+    <section class="wishes section" aria-label="Пожелания">
+      <h2 class="section-title" data-animate>Пожелания</h2>
+      <p class="wishes__text" data-animate>
+        Будем признательны за альтернативу букетам в виде
+        бутылки вашего любимого алкогольного напитка
+      </p>
+      <img class="wishes__icon" src="img/whiskey.png" alt="" aria-hidden="true" loading="lazy" data-animate>
+      <p class="wishes__note" data-animate>вместо цветов</p>
+    </section>
+
+    </div><!-- /экран 3 -->
+
+    <!-- ===== ЭКРАН 4: куда прийти ===== -->
+    <div class="screen screen--4">
+
+    <!-- 8. ЛОКАЦИЯ: ЗАГС (церемония) + ресторан (банкет) -->
+    <section class="location section" aria-label="Локация">
+      <h2 class="section-title" data-animate>Локации</h2>
+
+      <!-- церемония -->
+      <div class="location__place" data-animate>
+        <p class="location__name">ЗАГС</p>
+        <p class="location__address">г. Волгоград, ул. Менжинского, 11</p>
+        <div class="location__map">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=44.625945%2C48.816875&z=17&pt=44.625945%2C48.816875,pm2rdm"
+            title="Карта — ЗАГС, ул. Менжинского, 11"
+            loading="lazy" allowfullscreen></iframe>
+        </div>
+        <a class="location__link" href="https://yandex.ru/maps/-/CTEjQA3a" target="_blank" rel="noopener">
+          Открыть на карте
+        </a>
+      </div>
+
+      <!-- банкет -->
+      <div class="location__place" data-animate>
+        <p class="location__name">Ресторан Астория</p>
+        <p class="location__address">г. Волгоград, ул. Луговского, 1А</p>
+        <div class="location__map">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=44.579849%2C48.796339&z=17&pt=44.579849%2C48.796339,pm2rdm"
+            title="Карта — Ресторан Астория, ул. Луговского, 1А"
+            loading="lazy" allowfullscreen></iframe>
+        </div>
+        <a class="location__link" href="https://yandex.ru/maps/-/CTAjiOpE" target="_blank" rel="noopener">
+          Открыть на карте
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. RSVP: подтверждение присутствия, форма 1→N -->
+    <section class="rsvp section" id="rsvp" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title" class="rsvp__title" data-animate>Подтвердить присутствие</h2>
+
+      <form class="rsvp-form" id="rsvp-form" novalidate data-animate>
+        <!-- honeypot -->
+        <div class="hp" aria-hidden="true">
+          <label>Не заполняйте это поле
+            <input type="text" name="_hp" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+
+        <ul class="guests" id="guests" role="list"></ul>
+
+        <div class="rsvp-form__actions">
+          <button type="button" class="btn btn--add" id="add-guest">+ Добавить человека</button>
+          <button type="submit" class="btn btn--primary" id="submit-rsvp">Записаться</button>
+        </div>
+
+        <p class="rsvp-form__status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    </div><!-- /экран 4 -->
+
+    <!-- 10. FOOTER -->
+    <footer class="footer section">
+      <!-- TODO: подпись / контакты -->
+    </footer>
+
+  </main>
+
+  <!-- шаблон строки гостя -->
+  <template id="guest-row">
+    <li class="guest">
+      <input class="guest__input" type="text" name="first_name" placeholder="Имя"     autocomplete="given-name"  required>
+      <input class="guest__input" type="text" name="last_name"  placeholder="Фамилия" autocomplete="family-name" required>
+      <button type="button" class="guest__remove" aria-label="Удалить">&times;</button>
+    </li>
+  </template>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
